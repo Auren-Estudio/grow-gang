@@ -1,0 +1,105 @@
+/*
+ * The lamp (lamp.ts): it swings gently from where its cable meets the ceiling, and carries its light with it: a soft
+ * warm glow round the bulb and a cone of light from the shade's rim downwards that fades as it falls, soft-edged, no
+ * rays. The light breathes slowly and, every few seconds, flickers like a tired bulb. Over the backdrop and the board,
+ * under the fronds and the bar. --x, --y: the pivot in the stage's pixels; --s: the backdrop's scale. Sizes in the
+ * backdrop picture's pixels: the shade picture is 235 × 150 from 117 left of the pivot; the bulb is 50 wide, 113 down.
+ */
+#game .lamp { --bulb: calc(var(--s) * 50px); position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; z-index: 1; pointer-events: none; animation: lamp-swing 5.6s ease-in-out infinite; }
+/* Wide: centred in the room right of the tray (user, 2026-12-15); board.ts gives the tray's place (--tray-x, --tray-w). */
+#game[data-shape='wide'] .lamp { left: calc((var(--tray-x) + var(--tray-w) + 100%) / 2); }
+#game .lamp-light { mix-blend-mode: screen; }
+#game .lamp-shade { position: absolute; left: calc(var(--s) * -117px); top: 0; width: calc(var(--s) * 235px); height: calc(var(--s) * 150px); background: url('/backdrop/lampara.webp') 0 0 / 100% 100% no-repeat; }
+#game .lamp-glow {
+  position: absolute;
+  left: 0;
+  top: calc(var(--s) * 113px);
+  /* Room enough for the whole cone: anything outside this box would be cut off by its mask. */
+  width: calc(var(--bulb) * 30);
+  height: calc(var(--bulb) * 30);
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgb(255 240 222 / 0.9) 0 1.4%, rgb(255 196 170 / 0.6) 3.3%, rgb(255 140 160 / 0.32) 7%, rgb(240 110 200 / 0.1) 13%, transparent 19.6%);
+  /* The shade hides the light above its rim: it shows from the bulb's lower half down, never over the shade. */
+  mask-image: linear-gradient(to bottom, transparent calc(50% - var(--bulb) * 0.05), #000 calc(50% + var(--bulb) * 0.35));
+  animation: lamp-breathe 4.2s ease-in-out infinite, lamp-flicker 30s linear infinite;
+}
+/* The cone: its tip is above the bulb, so at the shade's rim it is already as wide as the shade; it widens and fades downwards. */
+#game .lamp-glow::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--bulb) * 0.3);
+  width: calc(var(--bulb) * 22);
+  height: calc(var(--bulb) * 12);
+  translate: -50% 0;
+  background: conic-gradient(from 152deg at 50% -18%, transparent 0deg, rgb(255 190 200 / 0.42) 10deg, rgb(255 205 208 / 0.52) 28deg, rgb(255 190 200 / 0.42) 46deg, transparent 56deg);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 50%, transparent 100%);
+}
+
+
+/* Dust motes in the cone: --mx, --my where (in bulbs from the bulb), --t how long a drift takes, --d its head start, --z its size. */
+#game .mote {
+  position: absolute;
+  left: calc(50% + var(--bulb) * var(--mx));
+  top: calc(50% + var(--bulb) * var(--my));
+  width: calc(var(--bulb) * 0.09 * var(--z));
+  height: calc(var(--bulb) * 0.09 * var(--z));
+  border-radius: 50%;
+  background: rgb(255 228 222);
+  box-shadow: 0 0 calc(var(--bulb) * 0.12) rgb(255 200 210 / 0.8);
+  opacity: 0;
+  animation: mote var(--t) ease-in-out var(--d) infinite;
+}
+@keyframes mote {
+  0% { opacity: 0; translate: 0 0; }
+  25% { opacity: 0.85; }
+  60% { opacity: 0.35; }
+  80% { opacity: 0.8; }
+  100% { opacity: 0; translate: calc(var(--bulb) * 0.7) calc(var(--bulb) * -1.1); }
+}
+
+/* The flies (lamp.ts moves them): a dark body lit pink by the bulb, and two pale wings beating too fast to see. Their
+ * layer starts at the bulb's middle. */
+#game .fly { position: absolute; left: 0; top: calc(var(--s) * 113px); width: 0; height: 0; }
+#game .fly b {
+  position: absolute;
+  left: calc(var(--bulb) * -0.08);
+  top: calc(var(--bulb) * -0.04);
+  width: calc(var(--bulb) * 0.16);
+  height: calc(var(--bulb) * 0.08);
+  border-radius: 50%;
+  background: #1c1018;
+  box-shadow: 0 0 calc(var(--bulb) * 0.06) rgb(255 170 190 / 0.7);
+}
+#game .fly b::before, #game .fly b::after {
+  content: '';
+  position: absolute;
+  left: 25%;
+  width: 45%;
+  height: 120%;
+  border-radius: 50%;
+  background: rgb(255 225 235 / 0.55);
+  transform-origin: 50% 100%;
+  animation: wing 0.07s linear infinite alternate;
+}
+#game .fly b::before { bottom: 60%; }
+#game .fly b::after { top: 60%; transform-origin: 50% 0; }
+@keyframes wing { from { scale: 1 1; } to { scale: 1 0.2; } }
+
+/* A slow swing, a little further one way than the other. */
+@keyframes lamp-swing { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 2deg; } }
+@keyframes lamp-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+/* Mostly steady; it dips now and then (never goes out), at its own moments. */
+@keyframes lamp-flicker {
+  /* Once every 30 s: a sputter at 3 s, a sag at 21.9 s, in the quiet between the signs' bursts (neons.css). */
+  0%, 10%, 11.8%, 73%, 74.3%, 100% { opacity: 1; }
+  10.4% { opacity: 0.5; }
+  10.8% { opacity: 0.95; }
+  11.2% { opacity: 0.45; }
+  73.5% { opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game .lamp, #game .lamp-glow { animation: none; }
+  #game .mote, #game .fly { display: none; }
+}

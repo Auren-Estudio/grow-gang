@@ -1,0 +1,64 @@
+/* The loading screen (loading.ts). --p comes from the engine, 0 to 1, and glides; --u is one unit of the 960 × 540 design. */
+.loader.grow-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 12); overflow: hidden; background: #0b0a10; container-type: size; }
+#game[data-shape='tall'] .loader.grow-loading { gap: calc(var(--u) * 20); }
+
+/* The room, out of focus and in the dark, as if the lights were not quite on yet. */
+.grow-loading .gl-room { position: absolute; inset: -4%; z-index: -2; background: url('/backdrop/grow-room.webp') center / cover no-repeat;
+  filter: blur(calc(var(--u) * 6)) brightness(0.42) saturate(1.25); }
+.grow-loading .gl-room::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 60% at 50% 48%, transparent 0%, rgb(8 6 14 / 0.75) 100%); }
+
+/* Pollen in the light, rising and swaying. */
+.grow-loading .gl-motes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.grow-loading .gl-motes i { position: absolute; left: var(--x); bottom: -4%; width: calc(var(--u) * var(--s)); aspect-ratio: 1; border-radius: 50%;
+  background: #e9ffb0; box-shadow: 0 0 calc(var(--u) * 6) calc(var(--u) * 1.5) rgb(186 240 110 / 0.55); opacity: 0;
+  animation: grow-mote var(--d) linear var(--t) infinite; }
+.grow-loading .gl-motes i:nth-child(3n) { background: #f2d9ff; box-shadow: 0 0 calc(var(--u) * 6) calc(var(--u) * 1.5) rgb(196 130 255 / 0.55); }
+@keyframes grow-mote {
+  0% { translate: 0 0; opacity: 0; }
+  12% { opacity: 0.85; }
+  50% { translate: calc(var(--u) * 14) -55cqh; }
+  85% { opacity: 0.6; }
+  100% { translate: calc(var(--u) * -8) -112cqh; opacity: 0; }
+}
+
+/* The logo, bobbing gently, its neon humming. */
+.grow-loading .gl-title { height: calc(var(--u) * 150); width: auto; flex: none; filter: drop-shadow(0 calc(var(--u) * 3) calc(var(--u) * 6) rgb(0 0 0 / 0.6));
+  animation: grow-bob 3.4s ease-in-out infinite, grow-hum 5s steps(1) infinite; }
+#game[data-shape='tall'] .grow-loading .gl-title { height: calc(var(--u) * 220); }
+@keyframes grow-hum { 0%, 61%, 63.5%, 100% { opacity: 1; } 60%, 62.5% { opacity: 0.88; } }
+@keyframes grow-bob { 0%, 100% { translate: 0 0; rotate: -0.6deg; } 50% { translate: 0 calc(var(--u) * -3); rotate: 0.6deg; } }
+
+/* The pot: the seedling's three pictures over each other, each shown for a third of the loading. It grows a little
+   all the way and sways from the pot. */
+.grow-loading .gl-plant { position: relative; width: calc(var(--u) * 230); aspect-ratio: 1; flex: none; }
+#game[data-shape='tall'] .grow-loading .gl-plant { width: calc(var(--u) * 320); }
+.grow-loading .gl-light { position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, rgb(190 255 120 / 0.32) 0%, rgb(170 90 255 / 0.16) 40%, transparent 68%);
+  animation: grow-breathe 2.6s ease-in-out infinite alternate; }
+@keyframes grow-breathe { from { opacity: 0.7; scale: 0.95; } to { opacity: 1; scale: 1.05; } }
+.grow-loading .gl-sprout { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 88%; scale: calc(0.86 + var(--p) * 0.16);
+  filter: drop-shadow(0 calc(var(--u) * 6) calc(var(--u) * 8) rgb(0 0 0 / 0.55)); animation: grow-sway 4.2s ease-in-out infinite; }
+.grow-loading .gl-s1 { opacity: clamp(0, calc((0.36 - var(--p)) * 14), 1); }
+.grow-loading .gl-s2 { opacity: min(clamp(0, calc((var(--p) - 0.29) * 14), 1), clamp(0, calc((0.70 - var(--p)) * 14), 1)); }
+.grow-loading .gl-s3 { opacity: clamp(0, calc((var(--p) - 0.63) * 14), 1); }
+@keyframes grow-sway { 0%, 100% { rotate: -1.4deg; } 50% { rotate: 1.4deg; } }
+
+/* The bar: the keys' dark violet plastic, filling with the spin key's lime, which flows. */
+.grow-loading .gl-bar { width: calc(var(--u) * 300); height: calc(var(--u) * 22); box-sizing: border-box; padding: calc(var(--u) * 4); border-radius: 999px; flex: none;
+  background: linear-gradient(180deg, #45296a 0%, #2a1744 55%, #1d0f31 100%);
+  box-shadow: 0 0 0 calc(var(--u) * 2) #120a1e, inset 0 calc(var(--u) * 2) 0 rgb(255 255 255 / 0.14), 0 calc(var(--u) * 6) calc(var(--u) * 16) rgb(0 0 0 / 0.55); }
+#game[data-shape='tall'] .grow-loading .gl-bar { width: calc(var(--u) * 360); height: calc(var(--u) * 26); }
+.grow-loading .gl-fill { height: 100%; width: max(calc(var(--u) * 14), calc(var(--p) * 100%)); border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.18) 0 calc(var(--u) * 6), transparent calc(var(--u) * 6) calc(var(--u) * 12)), linear-gradient(180deg, #efffa6 0%, #a9e06f 45%, #5fa83a 100%);
+  background-size: calc(var(--u) * 17) 100%, 100% 100%;
+  box-shadow: 0 0 calc(var(--u) * 12) rgb(170 230 100 / 0.65), inset 0 calc(var(--u) * -2) 0 rgb(30 70 20 / 0.35);
+  animation: grow-flow 0.8s linear infinite; }
+@keyframes grow-flow { to { background-position: calc(var(--u) * 17) 0, 0 0; } }
+
+.grow-loading .gl-word { font-size: calc(var(--u) * 15); opacity: 0.85; }
+.grow-loading .gl-studio { position: absolute; bottom: calc(var(--u) * 16); width: calc(var(--u) * 78); height: auto; opacity: 0.9; }
+#game[data-shape='tall'] .grow-loading .gl-studio { bottom: calc(var(--u) * 30); width: calc(var(--u) * 105); }
+
+@media (prefers-reduced-motion: reduce) {
+  .grow-loading .gl-motes, .grow-loading .gl-light { display: none; }
+  .grow-loading .gl-title, .grow-loading .gl-sprout, .grow-loading .gl-fill { animation: none; }
+}

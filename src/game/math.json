@@ -1,0 +1,194 @@
+{
+  "maxWin": 25000,
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1,
+      "rtp": 96.65,
+      "maxWin": 25000
+    },
+    {
+      "name": "ante",
+      "cost": 1.5,
+      "rtp": 96.65,
+      "maxWin": 25000
+    },
+    {
+      "name": "super_ante",
+      "cost": 2,
+      "rtp": 96.65,
+      "maxWin": 25000
+    },
+    {
+      "name": "grow_room",
+      "cost": 100,
+      "rtp": 96.65,
+      "maxWin": 25000
+    },
+    {
+      "name": "hotbox",
+      "cost": 300,
+      "rtp": 96.65,
+      "maxWin": 25000
+    }
+  ],
+  "grid": [
+    6,
+    5
+  ],
+  "minWin": 8,
+  "payFrom": [
+    8,
+    10,
+    12
+  ],
+  "pays": {
+    "golden_bud": [
+      10,
+      25,
+      50
+    ],
+    "purple_bud": [
+      2.5,
+      10,
+      25
+    ],
+    "jar": [
+      2,
+      5,
+      15
+    ],
+    "grinder": [
+      1.5,
+      2,
+      12
+    ],
+    "watering_can": [
+      1,
+      1.5,
+      10
+    ],
+    "papers": [
+      0.8,
+      1.2,
+      8
+    ],
+    "lighter": [
+      0.5,
+      1,
+      5
+    ],
+    "leaf": [
+      0.4,
+      0.9,
+      4
+    ],
+    "filter": [
+      0.25,
+      0.75,
+      2
+    ]
+  },
+  "wild": "wild",
+  "pan": {
+    "symbol": "seedling",
+    "layers": 2,
+    "prizes": [
+      10,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75,
+      100,
+      200
+    ]
+  },
+  "bubble": {
+    "symbol": "smoke",
+    "values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      50,
+      100
+    ]
+  },
+  "scatter": {
+    "symbol": "fertilizer",
+    "pays": {
+      "4": 3,
+      "5": 5,
+      "6": 100
+    },
+    "starts": {
+      "4": "grow_room",
+      "5": "hotbox"
+    }
+  },
+  "features": {
+    "shatter": [
+      3,
+      4
+    ],
+    "jet": [
+      2,
+      3
+    ]
+  },
+  "bonuses": {
+    "grow_room": {
+      "spins": 10,
+      "retrigger": {
+        "count": 3,
+        "spins": 5
+      },
+      "sticky": false,
+      "grow": 0,
+      "seed": [],
+      "values": [
+        1,
+        2,
+        3,
+        5,
+        10,
+        25,
+        50,
+        100
+      ]
+    },
+    "hotbox": {
+      "spins": 10,
+      "retrigger": {
+        "count": 3,
+        "spins": 5
+      },
+      "sticky": true,
+      "grow": 1,
+      "seed": [
+        2,
+        3
+      ],
+      "values": [
+        2,
+        3,
+        5,
+        10,
+        25,
+        50,
+        100,
+        250
+      ]
+    }
+  }
+}

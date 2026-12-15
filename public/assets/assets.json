@@ -1,0 +1,267 @@
+{
+  "project": "grow_slot",
+  "scale": 0.35,
+  "assets": {
+    "symbols": {
+      "drop": {
+        "animations": [
+          "land",
+          "teaser",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 236019
+      },
+      "golden_bud": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 240060
+      },
+      "grinder": {
+        "animations": [
+          "land",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 360010
+      },
+      "jar": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 315131
+      },
+      "leaf": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 233766
+      },
+      "lighter": {
+        "animations": [
+          "land",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 249998
+      },
+      "papers": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 263220
+      },
+      "plant_1": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 165052
+      },
+      "plant_2": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 198388
+      },
+      "plant_3": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 252621
+      },
+      "purple_bud": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 230090
+      },
+      "shears": {
+        "animations": [
+          "land",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 133582
+      },
+      "smoke": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 218957
+      },
+      "watering_can": {
+        "animations": [
+          "land",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 387171
+      },
+      "wild": {
+        "animations": [
+          "land",
+          "out",
+          "idle",
+          "win"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 139967
+      }
+    },
+    "logo": {
+      "grow_gang": {
+        "animations": [
+          "idle",
+          "win",
+          "intro"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1033097,
+        "scale": 0.6
+      }
+    },
+    "frame": {
+      "steel_tray": {
+        "animations": [
+          "idle",
+          "land",
+          "win",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 370373,
+        "scale": 0.75
+      },
+      "tag_green": {
+        "animations": [
+          "idle",
+          "land",
+          "win",
+          "out"
+        ],
+        "size": [
+          512,
+          1024
+        ],
+        "bytes": 51517,
+        "scale": 0.5
+      },
+      "tag_purple": {
+        "animations": [
+          "idle",
+          "land",
+          "win",
+          "out"
+        ],
+        "size": [
+          512,
+          1024
+        ],
+        "bytes": 56758,
+        "scale": 0.5
+      }
+    }
+  }
+}

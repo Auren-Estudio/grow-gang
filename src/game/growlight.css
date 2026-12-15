@@ -1,0 +1,50 @@
+/*
+ * The grow light (growlight.ts). --gp: the line of its diodes, over the tray's top rim; --gw: the bar's width. The bar
+ * hangs from two thin cables that run up off the top of the screen. Under it, a soft violet bloom along the diodes,
+ * on the rim only (the light on the tray's floor is in board.ts, under the symbols). Soft, no rays. It hums: a slow, slight breathing.
+ */
+#game .growlight {
+  --gp: calc(var(--tray-y, 0px) + (var(--cells-y, 0px) - var(--tray-y, 0px)) * 0.4);
+  --gw: calc(var(--cells-w, 0px) * 0.94);
+  --gh: calc(var(--gw) * 0.068);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#game .growlight-fixture {
+  position: absolute;
+  left: calc(var(--cells-x, 0px) + var(--cells-w, 0px) / 2);
+  top: calc(var(--gp) - var(--gh) * 0.86);
+  width: var(--gw);
+  height: var(--gh);
+  translate: -50% 0;
+  filter: drop-shadow(0 calc(var(--gh) * 0.12) calc(var(--gh) * 0.2) rgb(0 0 0 / 0.5));
+}
+#game .growlight-bar { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#game .growlight-diodes { filter: drop-shadow(0 0 2px #e6a8ff) drop-shadow(0 0 5px #b45cff); animation: growlight-hum 3.8s ease-in-out infinite; }
+/* The cables: from the bar's top up past the top of the screen. */
+#game .growlight-cable {
+  position: absolute;
+  bottom: 100%;
+  left: 12%;
+  width: max(1px, calc(var(--gh) * 0.07));
+  height: calc(var(--gp) + 20px);
+  background: linear-gradient(to right, #7a6a90, #2c2338);
+}
+#game .growlight-cable + .growlight-cable { left: auto; right: 12%; }
+/* The bloom along the diodes. */
+#game .growlight-glow {
+  position: absolute;
+  left: calc(var(--cells-x, 0px) + var(--cells-w, 0px) / 2);
+  top: var(--gp);
+  width: calc(var(--gw) * 0.98);
+  height: calc(var(--gh) * 0.9);
+  translate: -50% -65%;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgb(210 130 255 / 0.75), rgb(170 70 255 / 0.3) 60%, transparent);
+  animation: growlight-hum 3.8s ease-in-out infinite;
+}
+@keyframes growlight-hum { 0%, 100% { opacity: 0.9; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #game .growlight-diodes, #game .growlight-glow { animation: none; } }

@@ -1,0 +1,22 @@
+/*
+ * The room's plants (plants.ts). Three layers per plant, each swaying from the top of the pot (--ox, --oy) by a small
+ * angle; the nearer the layer, the more it moves and the quicker, so the leaves slide over one another. --d: where in
+ * its sway the plant starts.
+ */
+#game .plant { position: absolute; pointer-events: none; }
+#game .plant i {
+  position: absolute;
+  inset: 0;
+  background: 0 0 / 100% 100% no-repeat;
+  transform-origin: var(--ox) var(--oy);
+}
+#game .plant .atras { animation: plant-sway-back 5.6s ease-in-out var(--d) infinite; }
+#game .plant .medio { animation: plant-sway-middle 4.6s ease-in-out calc(var(--d) - 0.8s) infinite; }
+#game .plant .delante { animation: plant-sway-front 3.9s ease-in-out calc(var(--d) - 1.9s) infinite; }
+@keyframes plant-sway-back { 0%, 100% { rotate: -0.25deg; } 50% { rotate: 0.3deg; } }
+@keyframes plant-sway-middle { 0%, 100% { rotate: 0.45deg; } 50% { rotate: -0.4deg; } }
+@keyframes plant-sway-front { 0%, 100% { rotate: -0.6deg; } 50% { rotate: 0.6deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #game .plant i { animation: none; }
+}

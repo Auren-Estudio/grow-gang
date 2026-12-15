@@ -1,0 +1,116 @@
+{
+  "_": "What Vandal's Game panel ('Forzar tirada') can force in a spin of Grow Gang. Vandal posts the event of the option picked to the dev server's /mock/force (tools/mock-rgs.mjs), and from then on every spin is a real round of the published maths, of the mode played, that has it: nothing is made up, so the payouts are the maths' own. A buy of a bonus plays that bonus's books, so a base-game option (a win with no bonus) has nothing to find there and the spin goes by chance.",
+  "event": {
+    "type": "force"
+  },
+  "fields": [
+    {
+      "key": "want",
+      "label": "Evento",
+      "options": [
+        {
+          "label": "Sin premio",
+          "set": {
+            "want": "lose"
+          }
+        },
+        {
+          "label": "Premio pequeño (menos de 5×)",
+          "set": {
+            "want": "small"
+          }
+        },
+        {
+          "label": "Gran premio (20× o más, sin bonus)",
+          "set": {
+            "want": "big"
+          }
+        },
+        {
+          "label": "Premio máximo",
+          "set": {
+            "want": "max"
+          }
+        },
+        {
+          "label": "Cascada larga (5 o más)",
+          "set": {
+            "want": "cascades"
+          }
+        },
+        {
+          "label": "Cosecha de un plantón",
+          "set": {
+            "want": "harvest"
+          }
+        },
+        {
+          "label": "Plantón violeta (25–40×)",
+          "set": {
+            "want": "plant_violet"
+          }
+        },
+        {
+          "label": "Plantón magenta (50–100×)",
+          "set": {
+            "want": "plant_magenta"
+          }
+        },
+        {
+          "label": "Plantón dorado (200×)",
+          "set": {
+            "want": "plant_gold"
+          }
+        },
+        {
+          "label": "Knocked Over (comodines)",
+          "set": {
+            "want": "shatter"
+          }
+        },
+        {
+          "label": "Fan Blast (nubes de humo)",
+          "set": {
+            "want": "jet"
+          }
+        },
+        {
+          "label": "Full Power (cosecha de todo)",
+          "set": {
+            "want": "gloves"
+          }
+        },
+        {
+          "label": "Nubes de humo multiplican",
+          "set": {
+            "want": "smoke"
+          }
+        },
+        {
+          "label": "Bonus Grow Room",
+          "set": {
+            "want": "grow_room"
+          }
+        },
+        {
+          "label": "Bonus Hotbox",
+          "set": {
+            "want": "hotbox"
+          }
+        },
+        {
+          "label": "Bonus con giros extra",
+          "set": {
+            "want": "retrigger"
+          }
+        },
+        {
+          "label": "Bonus con gran premio (100× o más)",
+          "set": {
+            "want": "bonus_big"
+          }
+        }
+      ]
+    }
+  ]
+}

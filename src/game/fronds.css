@@ -1,0 +1,26 @@
+/*
+ * Foreground leaves (fronds.ts). Each picture is a 1024 square whose stems come in at its bottom corner; it is laid
+ * past the window's corner so only the leaves show, blurred and a little darker than the room, and turns gently on
+ * that corner, each side at its own pace. Over the scene (the canvas), under the controls (.bar, z-index 2).
+ */
+#game .fronds { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+#game .frond { --size: calc(var(--u) * 250); position: absolute; bottom: calc(var(--u) * -36); width: var(--size); height: var(--size); background: center / contain no-repeat; filter: blur(calc(var(--u) * 1.5)) brightness(0.9); will-change: rotate; }
+/* The nearest layer: it shifts the most against the camera's lean (parallax.ts). */
+#game .frond { translate: calc(var(--px, 0) * var(--u) * -18) calc(var(--py, 0) * var(--u) * -10); }
+#game .frond.left { left: calc(var(--u) * -30); background-image: url('/fronds/izquierda.webp'); transform-origin: 0% 100%; animation: frond-left 6.5s ease-in-out infinite; }
+#game .frond.right { right: calc(var(--u) * -30); background-image: url('/fronds/derecha.webp'); transform-origin: 100% 100%; animation: frond-right 7.8s ease-in-out -2s infinite; }
+/* A gust when a spin starts (fronds.ts): a push outwards that settles in a few swings, on top of the slow sway (it
+ * turns `transform`, the sway turns `rotate`, so the two add up). */
+#game .frond.left.gust { animation: frond-left 6.5s ease-in-out infinite, gust-left 1.5s ease-out; }
+#game .frond.right.gust { animation: frond-right 7.8s ease-in-out -2s infinite, gust-right 1.7s ease-out; }
+@keyframes gust-left { 0%, 100% { transform: none; } 18% { transform: rotate(4.5deg); } 45% { transform: rotate(-1.6deg); } 70% { transform: rotate(0.8deg); } }
+@keyframes gust-right { 0%, 100% { transform: none; } 22% { transform: rotate(-4deg); } 50% { transform: rotate(1.5deg); } 75% { transform: rotate(-0.7deg); } }
+/* Upright, the corners hold the amounts: no leaves there for now. */
+#game[data-shape='tall'] .fronds { display: none; }
+
+@keyframes frond-left { 0%, 100% { rotate: 0deg; } 50% { rotate: 3deg; } }
+@keyframes frond-right { 0%, 100% { rotate: 0deg; } 50% { rotate: -3deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #game .frond { animation: none; }
+}

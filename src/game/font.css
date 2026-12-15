@@ -1,0 +1,10 @@
+/* Figures in the game's lettering (font.ts, write): a row of pieces of the atlas, the digits 1em tall. */
+.lettering { display: inline-flex; align-items: flex-start; line-height: 1; height: 1em; white-space: nowrap; }
+.lettering i { flex: none; display: block; background-repeat: no-repeat; margin-right: -0.07em; }
+.lettering i:last-of-type { margin-right: 0; }
+.lettering i.gap { width: 0.32em; height: 1em; margin: 0; }
+/* A sign the sheets do not have, in the page's type and the sheet's colours. */
+.lettering b { align-self: flex-end; font: 900 0.95em/1 system-ui, sans-serif; color: #fff; -webkit-text-stroke: 0.14em #1d1428; paint-order: stroke fill; margin-right: -0.02em; }
+.lettering b.gold { color: #ffc93a; }
+/* The text itself, for screen readers and anything reading it. */
+.lettering .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

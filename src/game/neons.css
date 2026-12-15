@@ -1,0 +1,111 @@
+/*
+ * The neon signs (neons.ts). A sign is its lit tubes, with a coloured glow round them on the wall; it hums (its light
+ * swells and sinks a little) and, every so often, flickers: it goes out for an instant, once or twice, and the switched
+ * off tubes of the backdrop show. Each sign keeps its own time. --s: the backdrop's scale.
+ */
+#game .neon { position: absolute; pointer-events: none; background: 0 0 / 100% 100% no-repeat; }
+#game .neon.leaf {
+  --glow: rgb(90 255 90);
+  background-image: url('/backdrop/neon-hoja.webp');
+  animation: neon-hum 2.7s ease-in-out infinite, neon-buzz-leaf 10s steps(1, end) infinite;
+}
+#game .neon.formula {
+  --glow: rgb(205 90 255);
+  background-image: url('/backdrop/neon-formula.webp');
+  animation: neon-hum 3.4s ease-in-out -1.2s infinite, neon-buzz-formula 10s steps(1, end) infinite;
+}
+#game .neon { filter: drop-shadow(0 0 calc(var(--s) * 4px) var(--glow)) drop-shadow(0 0 calc(var(--s) * 18px) var(--glow)); }
+
+/* The hum: the glow breathes. */
+@keyframes neon-hum { 0%, 100% { scale: 1; filter: drop-shadow(0 0 calc(var(--s) * 4px) var(--glow)) drop-shadow(0 0 calc(var(--s) * 18px) var(--glow)) brightness(1); } 50% { filter: drop-shadow(0 0 calc(var(--s) * 5px) var(--glow)) drop-shadow(0 0 calc(var(--s) * 24px) var(--glow)) brightness(1.12); } }
+/*
+ * The buzz (user, 2026-12-14): a neon never goes out; now and then it shivers, a short burst of quick drops that come
+ * back at once, then holds steady. The two signs share a 10 s round and take turns in it, so nothing shivers at the
+ * same time: the leaf at 0-1 s, the formula at 5-6 s, and the lamp's two dips (lamp.css, a 30 s round, at 3 s and
+ * 21.9 s) fall in the quiet between them. The layers that take a sign's light off the room (below) follow the same
+ * beats, turned over.
+ */
+@keyframes neon-buzz-leaf {
+  0%, 1.6%, 5%, 8.8%, 100% { opacity: 1; }
+  1% { opacity: 0.85; }
+  3% { opacity: 0.8; }
+  3.5% { opacity: 0.95; }
+  4% { opacity: 0.82; }
+  8% { opacity: 0.88; }
+}
+@keyframes neon-buzz-formula {
+  0%, 50%, 51.5%, 55.2%, 58.3%, 100% { opacity: 1; }
+  50.8% { opacity: 0.86; }
+  53% { opacity: 0.8; }
+  53.4% { opacity: 0.93; }
+  54% { opacity: 0.84; }
+  57.5% { opacity: 0.9; }
+}
+
+/*
+ * The room losing some of a sign's light while it dims (neons.ts): invisible while the sign is full, as strong as it has
+ * sunk. The leaf's green is in the backdrop: .neon-room is the backdrop with that green taken out, drawn the same way
+ * as the stage's (theme.css), under the canvas; its green on the tray's rim is drained by .neon-dark.leaf, a multiply
+ * over the rim only (--tray-* minus --cells-*, set by board.ts on #game). The formula's purple is darkened round the sign
+ * (--cx, --cy, radius --rw × --rh), the board's cells cut out so the symbols keep their colours.
+ */
+#game .neon-room, #game .neon-dark {
+  /* How much of a sign's shiver the room follows (1 = all of it; the user tried 0.3 and went back to 1). */
+  --room: 1;
+}
+#game .neon-room {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: url('/backdrop/grow-room-leaf-off.webp') center / cover no-repeat;
+  animation: neon-gone-leaf 10s steps(1, end) infinite;
+}
+#game .neon-dark {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  background: radial-gradient(var(--rw) var(--rh) at var(--cx) var(--cy), rgb(10 6 14 / 0.62), rgb(10 6 14 / 0.35) 45%, transparent);
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-size: 100% 100%, var(--cells-w, 0px) var(--cells-h, 0px);
+  mask-position: 0 0, var(--cells-x, 0px) var(--cells-y, 0px);
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+}
+#game .neon-dark.leaf {
+  /* The tray only, its rounded outline, and only its left rim (the side that faces the sign). */
+  inset: auto;
+  left: var(--tray-x, 0px);
+  top: var(--tray-y, 0px);
+  width: var(--tray-w, 0px);
+  height: var(--tray-h, 0px);
+  border-radius: calc(var(--tray-w, 0px) * 0.05);
+  background: linear-gradient(to right, rgb(170 100 180), rgb(225 185 230) 5%, #fff 10%);
+  mask-size: 100% 100%, var(--cells-w, 0px) var(--cells-h, 0px);
+  mask-position: 0 0, calc(var(--cells-x, 0px) - var(--tray-x, 0px)) calc(var(--cells-y, 0px) - var(--tray-y, 0px));
+  animation: neon-gone-leaf 10s steps(1, end) infinite;
+}
+#game .neon-dark.formula { animation: neon-gone-formula 10s steps(1, end) infinite; }
+@keyframes neon-gone-leaf {
+  0%, 1.6%, 5%, 8.8%, 100% { opacity: 0; }
+  1% { opacity: calc(0.27 * var(--room)); }
+  3% { opacity: calc(0.36 * var(--room)); }
+  3.5% { opacity: calc(0.09 * var(--room)); }
+  4% { opacity: calc(0.32 * var(--room)); }
+  8% { opacity: calc(0.22 * var(--room)); }
+}
+@keyframes neon-gone-formula {
+  0%, 50%, 51.5%, 55.2%, 58.3%, 100% { opacity: 0; }
+  50.8% { opacity: calc(0.28 * var(--room)); }
+  53% { opacity: calc(0.4 * var(--room)); }
+  53.4% { opacity: calc(0.14 * var(--room)); }
+  54% { opacity: calc(0.32 * var(--room)); }
+  57.5% { opacity: calc(0.2 * var(--room)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game .neon, #game .neon-dark, #game .neon-room { animation: none; }
+}

@@ -1,0 +1,26 @@
+/*
+ * The shelf's fairy lights (lights.ts). Each bulb is a warm glow centred on a bulb of the backdrop: a bright core and a
+ * soft halo, blended with screen so it only adds light. It twinkles (--t long, --d into its round): it swells, dims to
+ * a glow, and now and then nearly goes out for a blink. --s: the backdrop's scale.
+ */
+#game .bulbs { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; }
+#game .bulbs i {
+  position: absolute;
+  width: calc(var(--s) * 26px);
+  height: calc(var(--s) * 26px);
+  margin: calc(var(--s) * -13px) 0 0 calc(var(--s) * -13px);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 240 200) 0 18%, rgb(255 170 70 / 0.8) 35%, rgb(255 120 40 / 0.3) 62%, transparent);
+  animation: bulb-twinkle var(--t) ease-in-out var(--d) infinite;
+}
+@keyframes bulb-twinkle {
+  0%, 100% { opacity: 0.9; scale: 1; }
+  40% { opacity: 0.35; scale: 0.8; }
+  55% { opacity: 1; scale: 1.15; }
+  72% { opacity: 0.08; scale: 0.7; }
+  76% { opacity: 0.85; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #game .bulbs i { animation: none; }
+}

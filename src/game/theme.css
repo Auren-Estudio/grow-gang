@@ -1,0 +1,15 @@
+/* The game's colours. A game sets the engine's variables here (see src/engine/style.css) and adds its own backdrop. */
+:root {
+  --page: #101218;
+  --accent: #ffd34d;
+  /* The keys are drawn (keys.css); these colour what the engine still draws itself: the popups and the autoplay count. */
+  --key: #5f8f5a;
+  --key-ink: #f4fbe9;
+  --key-edge: #3d6239;
+  --spin: #9bd36b;
+  --spin-ink: #22401c;
+  --bonus: #b08be0;
+  --bonus-ink: #2c1748;
+}
+/* Room backdrop (2026-12-14): neon grow room, source in auren-animator/prompts/slot-cogollos/fondo/grow-room.png. */
+.stage { background: #101218 url('/backdrop/grow-room.webp') center / cover no-repeat; }

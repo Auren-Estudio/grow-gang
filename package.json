@@ -1,0 +1,26 @@
+{
+  "name": "grow-slot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "math": "node math/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "review": "npm run build && node tools/review-check.mjs",
+    "sync-runtime": "node tools/sync-runtime.mjs",
+    "math:full": "node math/build.mjs --full"
+  },
+  "dependencies": {
+    "pixi.js": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

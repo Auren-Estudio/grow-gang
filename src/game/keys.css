@@ -1,0 +1,233 @@
+/*
+ * The drawn keys (2026-12-14): the germination tray's plastic, in pieces that move on their own. Pictures in
+ * public/ui, made from auren-animator/prompts/slot-cogollos/ui (section 7c of estilo-neon-chatgpt.md). Every piece
+ * of a key shares the key's canvas, so each layer fills the same box with `contain` and they stay in register.
+ * The engine still builds the keys (src/engine/hud.ts); this only dresses them. The bonus key's layers are added by
+ * keys.ts, because a button has only two pseudo-elements.
+ */
+.bar.corners .key {
+  --press: 0;
+  /* How far a cap stands out of its frame, and the colour of its side: pressed, it sinks that far and its side goes. */
+  --depth: calc(var(--u) * 3);
+  --side: #0f0819;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgb(0 0 0 / 0.45));
+  transition: filter 0.15s;
+}
+.bar.corners .key:not(:disabled):hover { filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgb(0 0 0 / 0.45)) brightness(1.1); }
+.bar.corners .key:not(:disabled):active { transform: none; --press: 1; }
+.bar.corners .key::before,
+.bar.corners .key::after,
+.bar.corners .key .art { content: ''; position: absolute; inset: 0; background: center / contain no-repeat; pointer-events: none; }
+/*
+ * Pressing (user, 2026-12-15: "no se hunden, se mueven hacia abajo"): the cap is drawn flat, so it is given a side, a
+ * solid edge under it, and stands up on it; pressed, it goes down into the frame, its side disappears, and it darkens
+ * and shrinks a touch, being further from the light. Everything on the cap (icon, arrow, number) goes with it.
+ */
+.bar.corners .key {
+  --sink: calc(var(--depth) * (var(--press) - 0.6));
+  --cap: drop-shadow(0 calc(var(--depth) * (1 - var(--press))) 0 var(--side)) brightness(calc(1 - 0.14 * var(--press)));
+}
+.bar.corners .key:not(:disabled):active { transition-duration: 0.04s; }
+.bar.corners .key svg { position: relative; z-index: 1; }
+
+/* ── Spin: frame, a face that sinks when pressed, an arrow that turns ── */
+.bar.corners .spin.key { width: calc(var(--u) * 128); height: calc(var(--u) * 128); background: url('/ui/girar-marco.webp') center / contain no-repeat; animation: rim 3.2s ease-in-out infinite; }
+/* A round playing: spin is shut (hud.ts), so it neither lifts nor gives under a press; the bonus key dims. */
+.bar.corners .spin.key[aria-disabled='true'] { cursor: default; pointer-events: none; }
+.bar.corners .key.bonus:disabled { opacity: 0.55; filter: grayscale(0.5); }
+.bar.corners .spin.key.busy { filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgb(0 0 0 / 0.45)); }
+.bar.corners .spin.key { --depth: calc(var(--u) * 5); --side: #3f6a08; }
+.bar.corners .spin.key::before { background-image: url('/ui/girar-cara.webp'); translate: 0 var(--sink); scale: calc(1 - 0.025 * var(--press)); filter: var(--cap); transition: translate 0.1s, scale 0.1s, filter 0.1s; }
+.bar.corners .spin.key::after { background-image: url('/ui/girar-flecha.webp'); transform-origin: 50% 47.3%; translate: 0 var(--sink); scale: calc(1 - 0.025 * var(--press)); filter: brightness(calc(1 - 0.14 * var(--press))); transition: translate 0.1s, scale 0.1s, filter 0.1s; animation: nudge 5s ease-in-out infinite; }
+/* While the round plays the arrow keeps turning. */
+.bar.corners .spin.key.busy::after { animation: turn 0.7s linear infinite; }
+.bar.corners .spin.key svg { display: none; }
+/* Autoplay: the stop square instead of the arrow. */
+#game[data-shape='tall'] .bar.corners .spin.key { width: calc(var(--u) * 168); height: calc(var(--u) * 168); }
+
+/* ── Small keys (menu, autoplay, turbo) and the bet arrows: frame and a cap that sinks ── */
+.bar.corners .key.small, .bar.corners .key.step { background: url('/ui/tecla-marco.webp') center / contain no-repeat; }
+.bar.corners .key.small { width: calc(var(--u) * 54); height: calc(var(--u) * 54); }
+.bar.corners .key.step { width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
+.bar.corners .key.small::before, .bar.corners .key.step::before { background-image: url('/ui/tecla-tapa.webp'); translate: 0 var(--sink); scale: calc(1 - 0.03 * var(--press)); filter: var(--cap); transition: translate 0.1s, scale 0.1s, filter 0.1s; }
+.bar.corners .key.small svg { width: 42%; height: 42%; color: #e6d9ff; translate: 0 calc(-4.7% + var(--sink)); scale: calc(1 - 0.03 * var(--press)); transition: translate 0.1s, scale 0.1s, color 0.15s; }
+.bar.corners .key.small[aria-pressed='true'] { background: url('/ui/tecla-marco.webp') center / contain no-repeat; }
+.bar.corners .key.small[aria-pressed='true']::before { filter: var(--cap) brightness(1.35) saturate(1.3); }
+.bar.corners .key.small[aria-pressed='true'] svg { color: #b6ff3b; }
+.bar.corners .key.step svg { display: none !important; }
+.bar.corners .key.step::after { background-image: url('/ui/flecha.webp'); background-size: 34%; inset: 0 0 9% 0; translate: 0 var(--sink); scale: calc(1 - 0.03 * var(--press)); transition: translate 0.1s, scale 0.1s; }
+.bar.corners .key.step.down::after { scale: calc(-1 + 0.03 * var(--press)) calc(1 - 0.03 * var(--press)); }
+#game[data-shape='tall'] .bar.corners .key.small, #game[data-shape='tall'] .bar.corners .key.step { width: calc(var(--u) * 80); height: calc(var(--u) * 80); }
+#game[data-shape='tall'] .bar.corners .key.step.up::after { rotate: -90deg; }
+#game[data-shape='tall'] .bar.corners .key.step.down::after { scale: calc(1 - 0.03 * var(--press)); rotate: 90deg; }
+
+/* ── Bonus: frame, the sack breathing, its buds bouncing, the ribbon waving, a glint now and then ── */
+.bar.corners .key.bonus { width: calc(var(--u) * 128); height: calc(var(--u) * 128); padding: 0; background: url('/ui/bonus-marco.webp') center / contain no-repeat; }
+.bar.corners .key.bonus > svg, .bar.corners .key.bonus > span:not(.lift) { display: none; }
+.bar.corners .key.bonus .sack { background-image: url('/ui/bonus-saco.webp'); transform-origin: 50% 82%; animation: breathe 2.4s ease-in-out infinite; }
+.bar.corners .key.bonus .buds { background-image: url('/ui/bonus-cogollos.webp'); transform-origin: 50% 34%; animation: bounce 2.4s ease-in-out 0.15s infinite; }
+.bar.corners .key.bonus .ribbon { background-image: url('/ui/bonus-rotulo.webp'); transform-origin: 50% 70%; animation: wave 3.1s ease-in-out infinite; }
+.bar.corners .key.bonus .glint { inset: auto; left: 62%; top: 6%; width: 24%; height: 24%; background-image: url('/ui/destello.webp'); opacity: 0; animation: glint 3.7s ease-out 1s infinite; }
+.bar.corners .key.bonus .lift { position: absolute; inset: 0; transition: translate 0.2s ease-out; }
+.bar.corners .key.bonus:not(:disabled):hover .lift { translate: 0 -4%; }
+.bar.corners .key.bonus .lift { transition: translate 0.2s ease-out, scale 0.1s, filter 0.1s; }
+.bar.corners .key.bonus:not(:disabled):active .lift { translate: 0 2%; scale: 0.96; filter: brightness(0.86); transition-duration: 0.04s; }
+#game[data-shape='tall'] .bar.corners .key.bonus { width: calc(var(--u) * 150); height: calc(var(--u) * 150); }
+
+/*
+ * Plates for balance, win and bet (2026-12-14, to give the board more room): the label sits inside the plate, small,
+ * over the amount, so the corners stay narrow (the board is limited by their width). The ends of the picture hold the detail, the middle stretches.
+ */
+.bar.corners .field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 0.3em 1.05em 0.36em;
+  line-height: 1.1;
+  border-style: solid;
+  border-width: 0;
+  border-image: url('/ui/placa.webp') 0 120 fill / 0 1.1em stretch;
+}
+.bar.corners .field::after { content: ''; position: absolute; inset: 0; border-style: solid; border-width: 0; border-image: url('/ui/placa-luz.webp') 0 120 fill / 0 1.1em stretch; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+/* The label sits above its plate and the amount alone fills the plate (user, 2026-12-15). */
+.bar.corners .field label { position: absolute; left: 50%; bottom: 100%; translate: -50% 0; margin-bottom: 0.12em; padding: 0; font-size: 0.56em; font-weight: 800; letter-spacing: 0.1em; white-space: nowrap; color: #fff; background: none; -webkit-text-stroke: 0.22em #000; paint-order: stroke fill; text-shadow: 0 1px 2px rgb(0 0 0 / 0.6); pointer-events: none; }
+.bar.corners .field output { font-size: 1.2em; }
+.bar.corners .win output { font-size: 1.3em; }
+/* In the game's lettering (font.ts) the digits are 1em tall with nothing above or below: smaller, and lifted into the
+   plate's dark face so they do not sit on its bottom edge (user, 2026-12-15: "no encajan"). */
+.bar.corners .field output.lettering { font-size: 1.05em; margin: 0.32em 0 0.4em; }
+.bar.corners .win output.lettering { font-size: 1.12em; }
+.bar.corners .betbox .field { min-width: 0; }
+/* The bet's arrows hug its plate. */
+#game[data-shape='wide'] .bar.corners .betbox { gap: calc(var(--u) * 3); }
+#game[data-shape='wide'] .bar.corners .key.step { width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
+/* A win: the plate hops once and its edge lights up. */
+.bar.corners .win.lit { animation: hop 0.45s ease-out; }
+.bar.corners .win.lit::after { opacity: 1; animation: glow 1.6s ease-in-out infinite; }
+
+@keyframes rim { 0%, 100% { filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgb(0 0 0 / 0.45)); } 50% { filter: drop-shadow(0 calc(var(--u) * 4) calc(var(--u) * 6) rgb(0 0 0 / 0.45)) brightness(1.1) saturate(1.15); } }
+@keyframes nudge { 0%, 84%, 100% { rotate: 0deg; } 90% { rotate: 28deg; } 95% { rotate: -6deg; } }
+@keyframes turn { to { rotate: 360deg; } }
+@keyframes breathe { 0%, 100% { scale: 1 1; } 50% { scale: 1.03 0.97; } }
+@keyframes bounce { 0%, 100% { translate: 0 0; } 50% { translate: 0 3%; } 62% { translate: 0 1.5%; } }
+@keyframes wave { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes glint { 0% { opacity: 0; scale: 0.3; rotate: 0deg; } 8% { opacity: 1; scale: 1; } 20% { opacity: 0; scale: 0.6; rotate: 45deg; } 100% { opacity: 0; } }
+@keyframes hop { 0%, 100% { scale: 1; } 35% { scale: 1.08; } 70% { scale: 0.98; } }
+@keyframes glow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar.corners .key, .bar.corners .key::after, .bar.corners .key .art, .bar.corners .win.lit, .bar.corners .win.lit::after { animation: none !important; }
+}
+
+/*
+ * Wide (user's sketch, 2026-12-14): one row under the board. The bonus key at the left; a strip as wide as the tray
+ * with balance, win and bet; the spin key at the right, with menu, autoplay and turbo small in an arc round its top
+ * right corner (after Sinkin' Rich). board.ts places the tray and says where the parts go: --row-x (the bonus key),
+ * --strip-x and --strip-w (the strip under the tray) and --spin-x (the spin key). Sizes match ROW in board.ts.
+ */
+#game[data-shape='wide'] .bar.corners { --key: calc(var(--u) * 96); --low: max(calc(var(--u) * 16), env(safe-area-inset-bottom)); }
+#game[data-shape='wide'] .bar.corners .side { display: contents; }
+#game[data-shape='wide'] .bar.corners .key.bonus { position: absolute; left: var(--row-x, 2%); bottom: var(--low); width: var(--key); height: var(--key); }
+#game[data-shape='wide'] .bar.corners .play { position: absolute; left: var(--spin-x, 80%); bottom: var(--low); display: block; }
+#game[data-shape='wide'] .bar.corners .spin.key { width: var(--key); height: var(--key); }
+/* The strip: balance at its left end, win in the middle, the bet and its arrows at its right end. */
+#game[data-shape='wide'] .bar.corners .balance { position: absolute; left: var(--strip-x, 20%); bottom: var(--low); }
+#game[data-shape='wide'] .bar.corners > .win { position: absolute; left: calc(var(--strip-x, 20%) + var(--strip-w, 60%) / 2); bottom: var(--low); top: auto; translate: -50% 0; }
+#game[data-shape='wide'] .bar.corners .betbox { position: absolute; left: calc(var(--strip-x, 20%) + var(--strip-w, 60%)); bottom: var(--low); translate: -100% 0; align-items: center; }
+#game[data-shape='wide'] .bar.corners .keys { --s: var(--key); --k: calc(var(--u) * 40); position: absolute; inset: auto auto 0 0; width: var(--s); height: var(--s); display: block; }
+#game[data-shape='wide'] .bar.corners .keys .key.small { position: absolute; width: var(--k); height: var(--k); min-width: 20px; min-height: 20px; translate: -50% -50%; }
+/* The arc round the spin key's top right corner, each key clear of the spin key's box and of the others (the review
+   checks that no control lies over another; 2026-12-15). --kk is a small key's real size, never under 20 px. */
+#game[data-shape='wide'] .bar.corners .keys { --kk: max(var(--k), 20px); }
+#game[data-shape='wide'] .bar.corners .keys .key.small:nth-child(1) { left: calc(var(--s) * 0.62); top: calc(var(--kk) * -0.5 - 4px); }
+#game[data-shape='wide'] .bar.corners .keys .key.small:nth-child(2) { left: calc(var(--s) + var(--kk) * 0.5 + 4px); top: calc(var(--kk) * -0.22); }
+#game[data-shape='wide'] .bar.corners .keys .key.small:nth-child(3) { left: calc(var(--s) + var(--kk) * 0.5 + 4px); top: calc(var(--kk) * 0.78 + 4px); }
+#game[data-shape='tall'] .bar.corners > .win { position: relative; left: auto; top: auto; bottom: auto; }
+
+/*
+ * The engine's lists over the keys (settings, autoplay, bet; 2026-12-15, laid out as Sinkin' Rich's) in the colours of
+ * the keys: dark violet plastic, the lime of the spin key as the accent.
+ */
+.bar.corners .popup {
+  --surface: #1f1530;
+  --raised: #3a2856;
+  --page: #150e21;
+  --line: #5a4182;
+  --ink: #0e0818;
+  --text: #f3ecff;
+  --muted: #cdb8f5;
+  --accent: #b6ff3b;
+  --accent-ink: #1d2a06;
+}
+.bar.corners .popup.sheet { border-color: #0e0818; box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(214 180 255 / 0.18), 0 0 0 calc(var(--u) * 2) rgb(182 255 59 / 0.18), 0 calc(var(--u) * 10) calc(var(--u) * 26) rgb(0 0 0 / 0.6); }
+.bar.corners .popup.sheet h2 { color: #b6ff3b; background: #0e0818; box-shadow: 0 0 0 calc(var(--u) * 2) rgb(182 255 59 / 0.35); }
+.bar.corners .popup.sheet p:not(.cost) { color: #cdb8f5; }
+.bar.corners .popup.sheet .chip { color: #1d2a06; background: linear-gradient(160deg, #e2ff9e 0%, #b6ff3b 45%, #7fcf1f 100%); }
+.bar.corners .popup.sheet .choice[aria-selected='true'] { background: linear-gradient(180deg, #d4ff7a, #9ee82c); border-color: #efffc8; }
+/* The spins left of an autoplay on the spin key, in the lettering, in place of the arrow (pressing it stops them). */
+.bar.corners .spin.key:has(.left)::after { display: none; }
+.bar.corners .key.spin .left { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; height: auto; translate: 0 calc(-3% + var(--sink)); scale: calc(1 - 0.025 * var(--press)); transition: translate 0.1s, scale 0.1s; color: #1d2a06; font-size: calc(var(--key, calc(var(--u) * 128)) * 0.3); }
+#game[data-shape='tall'] .bar.corners .key.spin .left { font-size: calc(var(--u) * 52); }
+/* The speed key: lime from turbo up, magenta for hacked (instant). */
+.bar.corners .key.small[data-speed='3'] svg { color: #ff5ce1; }
+.bar.corners .key.small[data-speed='3']::before { filter: var(--cap) brightness(1.2) saturate(1.2) hue-rotate(-20deg); }
+/* Passing notices (the speed chosen, a round that could not start): a dark violet plate like the lists, not the
+   engine's yellow. */
+#game .notice { color: #b6ff3b; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; background: linear-gradient(#3a2856, #1f1530); border: calc(var(--u) * 3) solid #0e0818; border-radius: calc(var(--u) * 14); box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(214 180 255 / 0.18), 0 0 0 calc(var(--u) * 2) rgb(182 255 59 / 0.2), 0 calc(var(--u) * 10) calc(var(--u) * 26) rgb(0 0 0 / 0.6); }
+
+/* ── The bonus shop, in the grow room's plastic: violet sheet, lime keys; Grow Room green, Hotbox purple (their tags). ── */
+#game .shop { background: rgb(8 4 16 / 0.7); backdrop-filter: blur(calc(var(--u) * 3)); }
+#game .shop-sheet {
+  --surface: #1f1530;
+  --raised: #3a2856;
+  --text: #f3ecff;
+  --muted: #b9a6dc;
+  --accent: #b6ff3b;
+  --accent-ink: #1d2a06;
+  --ink: #0e0818;
+  --line: rgb(182 255 59 / 0.28);
+  border-color: var(--ink);
+  box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(214 180 255 / 0.18), 0 0 0 calc(var(--u) * 2) rgb(182 255 59 / 0.18), 0 calc(var(--u) * 14) calc(var(--u) * 40) rgb(0 0 0 / 0.65);
+}
+#game .shop-title.lettering { font-size: calc(var(--u) * 40); }
+#game .shop-close { color: var(--accent-ink); background: linear-gradient(160deg, #e2ff9e 0%, #b6ff3b 45%, #7fcf1f 100%); box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.5), 0 calc(var(--u) * 4) 0 var(--ink); }
+#game .shop-close:active { translate: 0 calc(var(--u) * 3); box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.5), 0 calc(var(--u) * 1) 0 var(--ink); }
+#game .shop-card { --bar: linear-gradient(180deg, #8af06a 0%, #3fbf3a 55%, #23902a 100%); --glow: rgb(110 240 90 / 0.35); background: #160e24; box-shadow: 0 calc(var(--u) * 5) 0 rgb(0 0 0 / 0.45); }
+#game .shop-card[data-mode='hotbox'] { --bar: linear-gradient(180deg, #e39bff 0%, #b452f0 55%, #8a2fc8 100%); --glow: rgb(200 90 255 / 0.4); }
+#game .shop-card h3 { color: #fff; box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.35); }
+#game .shop-card h3.lettering { font-size: calc(var(--u) * 26); padding: calc(var(--u) * 10) calc(var(--u) * 14) calc(var(--u) * 8); filter: drop-shadow(0 calc(var(--u) * 2) 0 rgb(0 0 0 / 0.35)); }
+#game .shop-card .body { background: radial-gradient(ellipse 70% 90% at 78% 50%, var(--glow) 0%, transparent 70%), radial-gradient(ellipse 90% 100% at 70% 50%, #2f1f4a 0%, #1a1029 100%); }
+#game .shop-card .body p { color: #eadfff; }
+#game .shop-card .foot { background: #120a1d; border-top: calc(var(--u) * 2) solid rgb(182 255 59 / 0.16); }
+#game .shop .price.lettering { font-size: calc(var(--u) * 30); }
+#game .shop-mode .price.lettering { font-size: calc(var(--u) * 22); }
+#game .shop .mode.buy { color: var(--accent-ink); background: linear-gradient(180deg, #e2ff9e 0%, #b6ff3b 45%, #7fcf1f 100%); box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.55), 0 calc(var(--u) * 4) 0 var(--ink); }
+#game .shop .mode.buy > span.lettering { font-size: calc(var(--u) * 22); filter: drop-shadow(0 calc(var(--u) * 2) 0 rgb(29 42 6 / 0.7)); }
+#game .shop .mode.buy:not(:disabled):hover { filter: brightness(1.08); }
+#game .shop-mode { background: #160e24; box-shadow: 0 calc(var(--u) * 5) 0 rgb(0 0 0 / 0.45); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+#game .shop-mode.on { border-color: rgb(182 255 59 / 0.75); box-shadow: 0 0 calc(var(--u) * 14) rgb(182 255 59 / 0.3), 0 calc(var(--u) * 5) 0 rgb(0 0 0 / 0.45); }
+#game .shop-mode b.lettering { font-size: calc(var(--u) * 20); }
+#game .shop .mode.switch { background: #0e0818; box-shadow: inset 0 calc(var(--u) * 3) calc(var(--u) * 4) rgb(0 0 0 / 0.6); }
+#game .shop .mode.switch.on { background: linear-gradient(180deg, #d4ff7a, #7fcf1f); }
+#game .shop .mode.switch::after { background: #6d5a8c; }
+#game .shop .mode.switch.on::after { background: #fff; box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 3) rgb(0 0 0 / 0.35); }
+#game .shop-sheet > footer { background: #120a1d; border-color: rgb(182 255 59 / 0.3); }
+#game .shop-sheet > footer label { color: #cdb8f5; }
+#game .shop-sheet > footer output.lettering { font-size: calc(var(--u) * 24); }
+#game .shop-sheet > footer .step { color: var(--accent-ink); background: linear-gradient(160deg, #e2ff9e 0%, #b6ff3b 45%, #7fcf1f 100%); box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.5), 0 calc(var(--u) * 3) 0 var(--ink); }
+/* Its confirmation, in the same plastic. */
+#game .panel:has(.confirm-price) { --surface: #1f1530; --text: #f3ecff; --muted: #eadfff; background: radial-gradient(ellipse 90% 70% at 50% 30%, #3a2856 0%, #1f1530 100%); border: calc(var(--u) * 4) solid #b6ff3b; box-shadow: 0 0 0 calc(var(--u) * 4) #0e0818, 0 calc(var(--u) * 14) calc(var(--u) * 34) rgb(0 0 0 / 0.6); }
+#game .panel .confirm-price.lettering { font-size: calc(var(--u) * 46); }
+#game .panel:has(.confirm-price) > h2 { align-self: center; }
+#game .panel:has(.confirm-price) > h2.lettering { font-size: calc(var(--u) * 34); }
+#game .panel:has(.confirm-price) .panel-actions button > span.lettering { font-size: calc(var(--u) * 20); }
+#game .panel:has(.confirm-price) .panel-actions button { min-width: calc(var(--u) * 120); border: calc(var(--u) * 3) solid #0e0818; box-shadow: inset 0 calc(var(--u) * 3) 0 rgb(255 255 255 / 0.3), 0 calc(var(--u) * 4) 0 #0e0818; }
+#game .panel:has(.confirm-price) .panel-actions button:not(.primary) { background: #3a2856; }
+#game .panel:has(.confirm-price) .panel-actions { justify-content: center; }
+#game .panel:has(.confirm-price) .panel-actions .primary { font-weight: 900; text-transform: uppercase; color: #1d2a06; background: linear-gradient(180deg, #e2ff9e 0%, #b6ff3b 45%, #7fcf1f 100%); }
