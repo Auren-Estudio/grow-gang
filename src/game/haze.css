@@ -1,18 +1,20 @@
 /*
- * The haze (haze.ts): three wide, soft puffs, purple and green like the room's light, low over the desk and the wall,
- * each drifting sideways and thinning out at its own slow pace. Under the stage's canvas (it comes first and is not
- * raised), over the backdrop.
+ * The Hotbox's smoke (haze.ts): a veil that gathers under the ceiling and six banks of white-grey smoke, each of its
+ * own shape (two or three soft lumps, never one repeated puff), size, place and pace, drifting across the room. No
+ * rays, no glow. Faded in and out with the bonus; still, and not drawn, while it is not on.
  */
-#game .haze { position: absolute; inset: 0; overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
-#game .puff { position: absolute; width: 70%; height: 45%; border-radius: 50%; filter: blur(calc(var(--u, 1px) * 30)); opacity: 0.5; }
-#game .puff.a { left: -15%; top: 48%; background: radial-gradient(closest-side, rgb(120 255 90 / 0.18), transparent); animation: drift-a 38s ease-in-out infinite; }
-#game .puff.b { right: -20%; top: 40%; background: radial-gradient(closest-side, rgb(200 80 255 / 0.2), transparent); animation: drift-b 46s ease-in-out infinite; }
-#game .puff.c { left: 20%; top: 60%; background: radial-gradient(closest-side, rgb(220 140 255 / 0.12), transparent); animation: drift-c 53s ease-in-out -20s infinite; }
-
-@keyframes drift-a { 0%, 100% { translate: 0 0; opacity: 0.35; } 50% { translate: 18% -6%; opacity: 0.6; } }
-@keyframes drift-b { 0%, 100% { translate: 0 0; opacity: 0.55; } 50% { translate: -22% 4%; opacity: 0.3; } }
-@keyframes drift-c { 0%, 100% { translate: -10% 0; opacity: 0.25; } 50% { translate: 14% -5%; opacity: 0.5; } }
-
-@media (prefers-reduced-motion: reduce) {
-  #game .puff { animation: none; }
-}
+#game .haze { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity 1.8s ease, visibility 0s 1.8s; }
+#game[data-hotbox] .haze { opacity: 1; visibility: visible; transition: opacity 1.8s ease, visibility 0s; }
+#game .haze::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(226 220 236 / 0.34), rgb(222 216 232 / 0.16) 45%, rgb(215 208 228 / 0.05) 80%, transparent); }
+#game .haze i { position: absolute; filter: blur(2.4vmin); animation: haze-a 34s ease-in-out infinite alternate paused; will-change: transform; }
+#game[data-hotbox] .haze i { animation-play-state: running; }
+#game .haze i:nth-child(1) { left: -12%; top: -8%; width: 62%; height: 46%; background: radial-gradient(42% 52% at 34% 48%, rgb(238 234 244 / 0.5), transparent 100%), radial-gradient(38% 44% at 68% 40%, rgb(230 226 238 / 0.42), transparent 100%), radial-gradient(30% 34% at 52% 72%, rgb(236 232 242 / 0.3), transparent 100%); animation-duration: 41s; }
+#game .haze i:nth-child(2) { left: 48%; top: -10%; width: 66%; height: 42%; background: radial-gradient(46% 50% at 60% 46%, rgb(236 232 243 / 0.46), transparent 100%), radial-gradient(32% 40% at 26% 58%, rgb(228 224 236 / 0.36), transparent 100%); animation-name: haze-b; animation-duration: 53s; animation-delay: -17s; }
+#game .haze i:nth-child(3) { left: 14%; top: 14%; width: 74%; height: 38%; background: radial-gradient(40% 46% at 30% 52%, rgb(232 228 240 / 0.3), transparent 100%), radial-gradient(44% 42% at 72% 44%, rgb(238 234 244 / 0.34), transparent 100%), radial-gradient(24% 30% at 50% 30%, rgb(240 236 246 / 0.24), transparent 100%); animation-name: haze-c; animation-duration: 47s; animation-delay: -9s; }
+#game .haze i:nth-child(4) { left: -18%; top: 36%; width: 58%; height: 40%; background: radial-gradient(44% 48% at 44% 50%, rgb(230 226 238 / 0.3), transparent 100%), radial-gradient(30% 36% at 74% 62%, rgb(236 232 242 / 0.22), transparent 100%); animation-name: haze-b; animation-duration: 61s; animation-delay: -30s; }
+#game .haze i:nth-child(5) { left: 58%; top: 30%; width: 60%; height: 44%; background: radial-gradient(40% 44% at 40% 44%, rgb(234 230 242 / 0.32), transparent 100%), radial-gradient(34% 40% at 70% 60%, rgb(228 224 236 / 0.24), transparent 100%), radial-gradient(22% 26% at 22% 70%, rgb(238 234 244 / 0.2), transparent 100%); animation-duration: 57s; animation-delay: -24s; }
+#game .haze i:nth-child(6) { left: 20%; top: 58%; width: 64%; height: 36%; background: radial-gradient(46% 46% at 50% 50%, rgb(230 226 238 / 0.2), transparent 100%), radial-gradient(28% 34% at 24% 40%, rgb(236 232 242 / 0.16), transparent 100%); animation-name: haze-c; animation-duration: 66s; animation-delay: -41s; }
+@keyframes haze-a { 0% { transform: translate(-6%, 2%) scale(1) rotate(-2deg); } 50% { transform: translate(7%, -3%) scale(1.12) rotate(1.5deg); } 100% { transform: translate(16%, 3%) scale(0.96) rotate(3deg); } }
+@keyframes haze-b { 0% { transform: translate(8%, -2%) scale(1.06) rotate(2deg); } 45% { transform: translate(-5%, 4%) scale(0.94) rotate(-1deg); } 100% { transform: translate(-17%, -1%) scale(1.14) rotate(-3deg); } }
+@keyframes haze-c { 0% { transform: translate(-10%, 3%) scale(0.95); } 60% { transform: translate(6%, -4%) scale(1.1) rotate(2deg); } 100% { transform: translate(12%, 5%) scale(1.02) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { #game .haze i { animation: none; } }

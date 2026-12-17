@@ -47,6 +47,11 @@ const WANTS = {
   lose: (b) => b.payoutMultiplier === 0,
   small: (b) => b.payoutMultiplier > 0 && b.payoutMultiplier < 500 && noBonus(b),
   big: (b) => b.payoutMultiplier >= 2000 && noBonus(b),
+  /** A prize of each title's band (src/game/celebration.ts), in the base game. */
+  sign_1: (b) => b.payoutMultiplier >= 1000 && b.payoutMultiplier < 5000 && noBonus(b),
+  sign_2: (b) => b.payoutMultiplier >= 5000 && b.payoutMultiplier < 20000 && noBonus(b),
+  sign_3: (b) => b.payoutMultiplier >= 20000 && b.payoutMultiplier < 100000 && noBonus(b),
+  sign_4: (b) => b.payoutMultiplier >= 100000 && b.payoutMultiplier < 2500000,
   cascades: (b) => b.events.filter((e) => e.type === 'cascade').length >= 5 && noBonus(b),
   /** A seedling of a range (aura.ts) lands on the board. */
   plant_violet: (b) => plantIn(b, 25, 40),

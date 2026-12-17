@@ -1,0 +1,110 @@
+/* THE START SCREEN (intro.ts): one sheet of a fixed design size, scaled whole to the window (--k), over the grow room
+   out of focus. Everything inside the sheet is in the design's own pixels: 1200 × 675 wide, 340 × 1136 upright.
+   The card, its neon tube, the plaques, the tray, the arrow and the plus are drawn art (public/intro/, cut from
+   auren-animator's prompts/slot-cogollos/pantalla-inicio/: 02_tarjeta_sin_neon, 03_neon and 04_piezas). */
+.intro { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; overflow: hidden; cursor: pointer; user-select: none; -webkit-user-select: none; isolation: isolate; }
+/* The room as bright as in the game, only out of focus and a little dimmed, as in the reference. */
+.intro-room { position: absolute; inset: -4%; z-index: -1; background: url('/backdrop/grow-room.webp') center / cover no-repeat; filter: blur(calc(var(--u) * 5)) brightness(0.62) saturate(1.1); }
+.intro-sheet { --k: 1; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 1200px; height: 675px; scale: var(--k); display: flex; flex-direction: column; align-items: center; }
+.intro-logo { position: absolute; left: 50%; top: 22px; height: 212px; translate: -50% 0; z-index: 1; filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.5)); animation: intro-drop 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.intro-logo img { display: block; height: 100%; object-fit: contain; }
+/* The animated logo takes the still one's place, in the same box. */
+.intro-logo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.intro-logo.live { animation: none; }
+.intro-logo.live img { visibility: hidden; }
+.intro-cards { position: absolute; left: 0; right: 0; top: 256px; display: flex; justify-content: center; gap: 44px; }
+
+/* A card: 300 × 358, the steel frame of the drawing (its picture is larger: the leaves and the tube stand out of it). */
+.intro-card { --tube: #ff4fd8; position: relative; isolation: isolate; box-sizing: border-box; width: 300px; height: 358px; display: flex; flex-direction: column; align-items: center; padding: 32px 24px 34px; animation: intro-rise 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+.intro-card::before, .intro-card::after { content: ''; position: absolute; z-index: -1; left: -41px; top: -62px; width: 353px; height: 432px; }
+.intro-card::before { background: url('/intro/tarjeta.webp') 0 0 / 100% 100% no-repeat; filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.5)); }
+/* The leaves behind the corner sway a little, as in a draught (user, 2026-12-16), each card's at its own pace. They
+   turn about where they go behind the steel, drawn a touch larger so their cut end stays hidden under it. */
+.intro-card img.intro-leaves { position: absolute; z-index: -2; left: -38px; top: -60px; width: 111.5px; height: 109.6px; transform-origin: 60% 80%; scale: 1.06; filter: none; animation: intro-sway 4.6s ease-in-out infinite; }
+.intro-card[data-card='features'] img.intro-leaves { animation-duration: 5.4s; animation-delay: -1.7s; }
+.intro-card[data-card='max'] img.intro-leaves { animation-duration: 4.1s; animation-delay: -3s; }
+/* The tube is drawn white: each card gives it its colour, and it hums like the room's signs. */
+.intro-card::after { background: var(--tube); -webkit-mask: url('/intro/neon.webp') 0 0 / 100% 100% no-repeat; mask: url('/intro/neon.webp') 0 0 / 100% 100% no-repeat; animation: intro-hum 5.5s linear infinite; }
+.intro-card[data-card='features']::after { animation-duration: 7s; animation-delay: -2s; }
+.intro-card[data-card='max']::after { animation-duration: 6.2s; animation-delay: -4s; }
+.intro-card[data-card='games'] { --tube: #b6ff3b; }
+.intro-card[data-card='features'] { animation-delay: 0.1s; }
+.intro-card[data-card='max'] { --tube: #ffc93a; animation-delay: 0.2s; }
+.intro-card img { display: block; object-fit: contain; filter: drop-shadow(0 4px 5px rgb(0 0 0 / 0.45)); }
+.intro-card p { margin: 0; text-align: center; font: 800 16px/1.3 system-ui, sans-serif; color: #fff; text-shadow: 0 2px 0 rgb(0 0 0 / 0.5); }
+
+/* The title's plaque. */
+.intro-plaque { flex: none; display: flex; justify-content: center; align-items: center; box-sizing: border-box; width: 262px; height: 60px; margin: 0; border: solid transparent; border-width: 19px 22px; border-image: url('/intro/placa.webp') 60 70 fill / 19px 22px stretch; filter: drop-shadow(0 4px 3px rgb(0 0 0 / 0.4)); }
+.intro-plaque.lettering { font-size: 27px; }
+.intro-art { flex: none; position: relative; display: flex; justify-content: center; align-items: flex-end; width: 100%; height: 138px; margin-bottom: 6px; }
+.intro-most { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+/* The features: a small plaque over a tray, twice. */
+.intro-card[data-card='features'], .intro-card[data-card='games'] { padding: 29px 30px 32px; }
+.intro-card[data-card='features'] .intro-plaque, .intro-card[data-card='games'] .intro-plaque { height: 54px; border-width: 16px 22px; border-image-width: 16px 22px; }
+.intro-label { flex: none; display: flex; justify-content: center; align-items: center; z-index: 1; box-sizing: border-box; height: 30px; min-width: 170px; margin: 9px 0 -10px; padding: 0 8px; border: solid transparent; border-width: 9px 11px; border-image: url('/intro/placa-p.webp') 34 40 fill / 9px 11px stretch; }
+.intro-label.lettering { font-size: 13px; }
+.intro-tray { flex: 1; display: flex; justify-content: center; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding-top: 6px; border: solid transparent; border-width: 9px; border-image: url('/intro/bandeja.webp') 30 fill / 9px stretch; }
+.intro-cloud { position: relative; display: grid; place-items: center; }
+.intro-cloud img { height: 48px; animation: intro-bob 4.2s ease-in-out -0.8s infinite; }
+.intro-cloud:nth-of-type(2) img { animation-delay: -2.4s; }
+.intro-cloud:last-child img { height: 58px; animation-duration: 3.5s; }
+.intro-cloud b.lettering { position: absolute; font-size: 17px; }
+.intro-cloud:last-child b.lettering { font-size: 21px; }
+.intro-card img.intro-sign { height: 17px; margin: 0; }
+.intro-card img.intro-arrow { height: 20px; margin: 0 1px; }
+.intro-tray > img.small { height: 36px; align-self: flex-end; margin-bottom: 4px; animation: intro-bob 3.1s ease-in-out infinite; }
+.intro-grown { position: relative; display: flex; align-items: flex-end; gap: 6px; }
+.intro-grown img { height: 58px; animation: intro-bob 3.7s ease-in-out -2s infinite; }
+.intro-grown b.lettering { align-self: center; font-size: 24px; }
+
+/* The two bonuses: the sacks that start each, and what it is. */
+.intro-sacks { display: flex; align-items: center; gap: 3px; }
+.intro-sacks img { height: 58px; animation: intro-bob 3.3s ease-in-out -0.5s infinite; }
+.intro-sacks b.lettering { font-size: 24px; }
+.intro-card[data-card='games'] img.intro-arrow { margin: 0 8px; }
+.intro-card img.intro-bong { height: 68px; animation: intro-bob 3.8s ease-in-out -1.4s infinite; }
+.intro-stuck { display: flex; align-items: center; }
+.intro-stuck img { height: 40px; margin: 0 -9px; animation: intro-bob 4s ease-in-out infinite; }
+.intro-stuck img:nth-child(2) { height: 50px; z-index: 1; animation-delay: -1.3s; }
+.intro-stuck img:nth-child(3) { animation-delay: -2.6s; }
+
+/* The most a round wins. */
+.intro-bud { align-items: center; }
+.intro-bud::before { content: ''; position: absolute; width: 180px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgb(255 214 90 / 0.45) 0%, rgb(255 190 60 / 0.14) 45%, transparent 70%); animation: intro-pulse 2.8s ease-in-out infinite; }
+.intro-bud img { position: relative; height: 122px; animation: intro-bob 3.6s ease-in-out -1.5s infinite; }
+.intro-most { gap: 3px; }
+.intro-most output.lettering { font-size: 30px; }
+
+.intro-go { position: absolute; left: 50%; bottom: 0; translate: -50% 0; display: flex; justify-content: center; align-items: center; min-width: 260px; height: 58px; padding: 0; background: none; border: 0; cursor: pointer; animation: intro-blink 1.6s ease-in-out infinite; }
+.intro-go.lettering { font-size: 17px; }
+/* No ring round it (user, 2026-12-16): the whole screen is the key, and the words already blink. */
+.intro-go:focus, .intro-go:focus-visible { outline: none; }
+
+/* Upright: two cards side by side and the third under them, in the middle. */
+.intro-sheet[data-shape='tall'] { width: 700px; height: 1070px; }
+.intro-sheet[data-shape='tall'] .intro-logo { top: 10px; height: 190px; }
+.intro-sheet[data-shape='tall'] .intro-cards { top: 232px; flex-wrap: wrap; gap: 34px 40px; padding: 0 20px; }
+.intro-sheet[data-shape='tall'] .intro-go { height: 60px; }
+.intro-sheet[data-shape='tall'] .intro-go.lettering { font-size: 24px; }
+
+/* Going: the cards drop away and the room clears. */
+.intro.out { pointer-events: none; animation: intro-out 0.4s ease-in both; }
+.intro.out .intro-card, .intro.out .intro-logo, .intro.out .intro-go { animation: intro-fall 0.32s ease-in both; }
+.intro.out .intro-card[data-card='games'] { animation-delay: 0.03s; }
+.intro.out .intro-card[data-card='features'] { animation-delay: 0.06s; }
+.intro.out .intro-card[data-card='max'] { animation-delay: 0.08s; }
+
+/* The bar and its keys are not on the start screen: they come back as it goes. */
+#game.has-intro .bar { visibility: hidden; }
+
+@keyframes intro-rise { from { opacity: 0; translate: 0 60px; scale: 0.92; } }
+@keyframes intro-drop { from { opacity: 0; translate: -50% -40px; scale: 0.9; } }
+@keyframes intro-bob { 50% { translate: 0 -4px; } }
+@keyframes intro-pulse { 50% { scale: 1.12; opacity: 0.75; } }
+@keyframes intro-hum { 0%, 61%, 64%, 100% { opacity: 1; } 62%, 63% { opacity: 0.55; } 30% { opacity: 0.92; } 86% { opacity: 0.88; } }
+@keyframes intro-sway { 0%, 100% { rotate: -2.4deg; } 38% { rotate: 3deg; } 62% { rotate: 1.2deg; } 80% { rotate: 3.4deg; } }
+@keyframes intro-blink { 50% { opacity: 0.45; } }
+@keyframes intro-fall { to { opacity: 0; translate: 0 50px; scale: 0.94; } }
+@keyframes intro-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .intro *, .intro { animation: none !important; } }

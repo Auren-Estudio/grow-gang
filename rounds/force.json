@@ -27,6 +27,30 @@
           }
         },
         {
+          "label": "Rótulo NICE BUD! (10–50×)",
+          "set": {
+            "want": "sign_1"
+          }
+        },
+        {
+          "label": "Rótulo ELEVATED! (50–200×)",
+          "set": {
+            "want": "sign_2"
+          }
+        },
+        {
+          "label": "Rótulo BLAZED! (200–1000×)",
+          "set": {
+            "want": "sign_3"
+          }
+        },
+        {
+          "label": "Rótulo SKY HIGH! (1000× o más)",
+          "set": {
+            "want": "sign_4"
+          }
+        },
+        {
           "label": "Premio máximo",
           "set": {
             "want": "max"

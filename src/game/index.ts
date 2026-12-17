@@ -11,6 +11,7 @@ import { dressKeys } from './keys';
 import { dressFigures } from './font';
 import { addHaze } from './haze';
 import { dressLoading } from './loading';
+import { addIntro } from './intro';
 import { addGrowLight } from './growlight';
 import { addAmbience } from './ambience';
 import { addLamp } from './lamp';
@@ -41,7 +42,7 @@ export const game: Game<Event, Key> = {
   loading: dressLoading,
   modes: math.modes.map((mode) => ({ ...mode, ...LABELS[mode.name] })),
   texts: TEXTS,
-  create(stage, tools) {
+  async create(stage, tools) {
     // The bar comes after the board: the keys are dressed as soon as it appears.
     dressKeys();
     // And balance, win and bet are written in the game's lettering.
@@ -56,7 +57,13 @@ export const game: Game<Event, Key> = {
     // The room's faint sound: the neons' hum and a crackle when a light flickers (after the lights it follows).
     addAmbience(tools.sound, tools.host);
     startParallax(tools.host.parentElement);
-    return createBoard(stage!, tools);
+    // The start screen lies over it all until the player taps; a round that starts by itself (one resumed after a
+    // reload) takes it away.
+    const intro = addIntro(tools.host.parentElement, tools);
+    const view = await createBoard(stage!, tools);
+    const play = view.play.bind(view);
+    view.play = (round, show) => (intro.close(true), play(round, show));
+    return view;
   },
   rules({ t }): RulesSection[] {
     const pays = math.pays as Record<string, number[]>;

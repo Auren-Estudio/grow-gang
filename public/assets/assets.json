@@ -3,11 +3,29 @@
   "scale": 0.35,
   "assets": {
     "symbols": {
+      "bong": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out",
+          "out_2",
+          "out_3"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 688666
+      },
       "drop": {
         "animations": [
           "land",
           "teaser",
           "out",
+          "out_2",
+          "out_3",
           "idle",
           "win"
         ],
@@ -15,20 +33,22 @@
           1024,
           1024
         ],
-        "bytes": 236019
+        "bytes": 780804
       },
       "golden_bud": {
         "animations": [
           "land",
           "idle",
           "win",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 240060
+        "bytes": 1073808
       },
       "grinder": {
         "animations": [
@@ -41,22 +61,24 @@
           1024,
           1024
         ],
-        "bytes": 360010
+        "bytes": 495853
       },
       "jar": {
         "animations": [
           "land",
           "idle",
           "win",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 315131
+        "bytes": 821074
       },
-      "leaf": {
+      "joint": {
         "animations": [
           "land",
           "idle",
@@ -67,7 +89,22 @@
           1024,
           1024
         ],
-        "bytes": 233766
+        "bytes": 318029
+      },
+      "leaf": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "out",
+          "out_2",
+          "out_3"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 756831
       },
       "lighter": {
         "animations": [
@@ -80,20 +117,22 @@
           1024,
           1024
         ],
-        "bytes": 249998
+        "bytes": 385138
       },
       "papers": {
         "animations": [
           "land",
           "idle",
           "win",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 263220
+        "bytes": 700609
       },
       "plant_1": {
         "animations": [
@@ -101,13 +140,15 @@
           "idle",
           "win",
           "teaser",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 165052
+        "bytes": 622023
       },
       "plant_2": {
         "animations": [
@@ -115,13 +156,15 @@
           "idle",
           "win",
           "teaser",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 198388
+        "bytes": 655962
       },
       "plant_3": {
         "animations": [
@@ -129,39 +172,98 @@
           "idle",
           "win",
           "teaser",
-          "out"
+          "out",
+          "out_2",
+          "out_3",
+          "harvest"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 252621
+        "bytes": 842895
+      },
+      "plant_3_lima": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out",
+          "out_2",
+          "out_3",
+          "harvest"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 842405
+      },
+      "plant_3_magenta": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out",
+          "out_2",
+          "out_3",
+          "harvest"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 842711
+      },
+      "plant_3_oro": {
+        "animations": [
+          "land",
+          "idle",
+          "win",
+          "teaser",
+          "out",
+          "out_2",
+          "out_3",
+          "harvest"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 842269
       },
       "purple_bud": {
         "animations": [
           "land",
           "idle",
           "win",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 230090
+        "bytes": 1267060
       },
-      "shears": {
+      "scatter": {
         "animations": [
           "land",
-          "out",
           "idle",
-          "win"
+          "win",
+          "teaser",
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 133582
+        "bytes": 2481966
       },
       "smoke": {
         "animations": [
@@ -169,13 +271,15 @@
           "idle",
           "win",
           "teaser",
-          "out"
+          "out",
+          "out_2",
+          "out_3"
         ],
         "size": [
           1024,
           1024
         ],
-        "bytes": 218957
+        "bytes": 1091527
       },
       "watering_can": {
         "animations": [
@@ -188,12 +292,14 @@
           1024,
           1024
         ],
-        "bytes": 387171
+        "bytes": 520771
       },
       "wild": {
         "animations": [
           "land",
           "out",
+          "out_2",
+          "out_3",
           "idle",
           "win"
         ],
@@ -201,7 +307,7 @@
           1024,
           1024
         ],
-        "bytes": 139967
+        "bytes": 591941
       }
     },
     "logo": {
@@ -260,6 +366,149 @@
           1024
         ],
         "bytes": 56758,
+        "scale": 0.5
+      }
+    },
+    "effects": {
+      "lampara": {
+        "animations": [
+          "in",
+          "on",
+          "lit",
+          "off"
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "bytes": 69068
+      }
+    },
+    "celebrations": {
+      "blazed": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1090213,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "elevated": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1011791,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "grow_room": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 958209,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "hotbox": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1027717,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "nice_bud": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 976843,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "sky_high": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1261912,
+        "scale": 0.6,
+        "hold": 3
+      },
+      "total_win": {
+        "animations": [
+          "in",
+          "loop",
+          "out"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 1051433,
+        "scale": 0.6,
+        "hold": 3
+      }
+    },
+    "transitions": {
+      "humo": {
+        "animations": [
+          "play"
+        ],
+        "size": [
+          1536,
+          1024
+        ],
+        "bytes": 2047777,
+        "scale": 1
+      }
+    },
+    "ui": {
+      "bong": {
+        "animations": [
+          "in",
+          "idle",
+          "out"
+        ],
+        "size": [
+          2400,
+          1300
+        ],
+        "bytes": 313726,
         "scale": 0.5
       }
     }
