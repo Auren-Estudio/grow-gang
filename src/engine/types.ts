@@ -66,6 +66,8 @@ export interface Show {
   sound: Sound;
   /** A line over the board ("FREE SPINS 3 / 8"); '' removes it. */
   caption(text: string): void;
+  /** The free spins left of a bonus, written on the spin key in place of its arrow (before an autoplay's own count); null takes them away. */
+  spins(left: number | null): void;
   /** Notes how far the round has been watched (32 bytes at most): after a disconnection, `resumeFrom` brings it back. */
   checkpoint(value: string): void;
   /** The last checkpoint of a round being resumed after a reload, if it had one. */
@@ -90,6 +92,8 @@ export interface ControlsState {
   win: string;
   /** Spins left of the autoplay; 0 when there is none. */
   autoplay: number;
+  /** Free spins left of the bonus being played; null when there is none. */
+  freeSpins: number | null;
   turbo: boolean;
   muted: boolean;
   canRaise: boolean;

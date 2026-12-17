@@ -99,6 +99,7 @@ export async function startGame<Event, Key extends string>(game: Game<Event, Key
           turbo: clock.state.turbo,
           sound,
           caption: shell.caption,
+          spins: (left) => hud?.spins(left),
           checkpoint: (value) => void rgs.event(value).catch(() => {}),
           resumeFrom: resumed ? round.event : undefined,
           replay: false,
@@ -112,6 +113,7 @@ export async function startGame<Event, Key extends string>(game: Game<Event, Key
           // A fault while showing a round must not keep its win from being settled.
         }
         shell.caption('');
+        hud?.spins(null);
       },
     },
   );
@@ -214,6 +216,7 @@ async function replay<Event, Key extends string>(game: Game<Event, Key>, launch:
       turbo: false,
       sound,
       caption: shell.caption,
+      spins: () => {},
       checkpoint: () => {},
       replay: true,
       autoplay: false,

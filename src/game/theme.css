@@ -13,3 +13,11 @@
 }
 /* Room backdrop (2026-12-14): neon grow room, source in auren-animator/prompts/slot-cogollos/fondo/grow-room.png. */
 .stage { background: #101218 url('/backdrop/grow-room.webp') center / cover no-repeat; }
+
+/*
+ * The camera of the anticipation (board.ts, TEASE): while a column is held back the scene zooms in towards it. The
+ * stage (the room, the canvas and what is laid over it), the grow light and the foreground leaves zoom together about
+ * the same point of the page; the keys do not. Nothing is set while the camera is at rest.
+ */
+#game .stage, #game .over-stage { transform-origin: var(--cam-sx, 50%) var(--cam-sy, 50%); scale: var(--cam-zoom, none); }
+#game .growlight, #game .fronds { transform-origin: var(--cam-x, 50%) var(--cam-y, 50%); scale: var(--cam-zoom, none); }

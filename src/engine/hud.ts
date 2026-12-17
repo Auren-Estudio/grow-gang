@@ -682,6 +682,11 @@ export function createHud({ shell, session, sound, t, money, modes, rules, own, 
       shell.panel(mode.label, [t('modeBuy', values)], [{ label: t('cancel') }, { label: t('confirm'), primary: true, run: () => void session.spin(mode.name) }]);
     } else if (session.state.mode === mode.name) {
       session.setMode(modes[0].name);
+    } else if (corners && shop) {
+      // Switched on from the shop, it asks as a purchase there does: what it is, what every spin will cost, large.
+      const price = el('output', 'confirm-price', values.cost);
+      price.dataset.value = values.cost;
+      shell.panel(mode.label, [t('modeOn', values), price], [{ label: t('cancel') }, { label: t('confirm'), primary: true, run: () => session.setMode(mode.name) }]);
     } else {
       shell.panel(mode.label, [t('modeOn', values)], [{ label: t('cancel') }, { label: t('confirm'), primary: true, run: () => session.setMode(mode.name) }]);
     }
@@ -744,12 +749,15 @@ export function createHud({ shell, session, sound, t, money, modes, rules, own, 
   sound.onChange(showMute);
   showMute(sound.muted);
 
+  /** Free spins left of the bonus being played, as the scene says them; null out of a bonus. */
+  let freeSpins: number | null = null;
   const told = (state: SessionState): ControlsState => ({
     phase: state.phase,
     balance: money(state.balance),
     bet: money(session.cost(), true),
     win: money(state.win, true),
     autoplay: state.autoplay,
+    freeSpins,
     turbo: state.turbo,
     muted: sound.muted,
     canRaise: session.canStep(1),
@@ -792,8 +800,14 @@ export function createHud({ shell, session, sound, t, money, modes, rules, own, 
     auto.setAttribute('aria-label', auto.title);
     autoLeft.textContent = state.autoplay ? String(state.autoplay) : '';
     auto.disabled = state.phase === 'playing' && !state.autoplay;
-    // The spins left of an autoplay, written on the spin key in place of its arrow (pressing it stops them).
-    spin.innerHTML = state.autoplay ? `<output class="left" data-value="${state.autoplay}">${state.autoplay}</output>` : icon('spin');
+    // The spins left written on the spin key in place of its arrow: a bonus's free spins while it plays, otherwise
+    // those of the autoplay (pressing it stops them). Written only when they change: the key is not rebuilt on every win.
+    const left = freeSpins ?? (state.autoplay || null);
+    const shown = left === null ? '' : `${freeSpins === null ? 'auto' : 'free'}:${left}`;
+    if (spin.dataset.left !== shown || !spin.firstChild) {
+      spin.dataset.left = shown;
+      spin.innerHTML = left === null ? icon('spin') : `<output class="left${freeSpins === null ? '' : ' free'}" data-value="${left}">${left}</output>`;
+    }
     if (!free) (closePopups(settingsList), openShop(false));
     shop?.show(state, free);
     spin.classList.toggle('busy', state.phase === 'playing');
@@ -819,7 +833,14 @@ export function createHud({ shell, session, sound, t, money, modes, rules, own, 
     }
   }
   update(session.state);
-  return { update, controls };
+  /** The scene says how many free spins its bonus has left; null when it is over. */
+  const spins = (left: number | null) => {
+    const next = left === null ? null : Math.max(0, Math.floor(left));
+    if (next === freeSpins) return;
+    freeSpins = next;
+    update(session.state);
+  };
+  return { update, controls, spins };
 }
 
 /** The bar of a replay: what was bet, what it really cost and what it won, with one button to watch it. No way into real play. */
